@@ -1,0 +1,76 @@
+# Modern Robot Framework Web Testing Configuration
+
+# Browser Configuration
+browser:
+  default: chrome
+  headless: false
+  window_size: "1920x1080"
+  implicit_wait: 10
+  page_load_timeout: 30
+  
+  # Supported browsers
+  supported:
+    - chrome
+    - firefox
+    - edge
+    - safari
+    - playwright-chromium
+    - playwright-firefox
+    - playwright-webkit
+
+# WebDriver Configuration
+webdriver:
+  auto_download: true
+  cache_path: "./drivers"
+  
+# Test Environment Configuration
+environments:
+  local:
+    base_url: "http://localhost:3000"
+    api_url: "http://localhost:3000/api"
+    database_url: "sqlite:///test.db"
+    
+  staging:
+    base_url: "https://staging.example.com"
+    api_url: "https://api-staging.example.com"
+    database_url: "${STAGING_DB_URL}"
+    
+  production:
+    base_url: "https://example.com"
+    api_url: "https://api.example.com"
+    database_url: "${PROD_DB_URL}"
+
+# Test Data Configuration
+test_data:
+  users:
+    admin:
+      username: "admin"
+      password: "${ADMIN_PASSWORD:admin123}"
+    user:
+      username: "testuser"
+      password: "${USER_PASSWORD:user123}"
+      
+# Reporting Configuration
+reporting:
+  output_dir: "./reports"
+  log_level: "INFO"
+  screenshot_on_failure: true
+  video_recording: false
+  
+# Parallel Execution
+parallel:
+  enabled: false
+  processes: 4
+  
+# Timeouts (in seconds)
+timeouts:
+  element_wait: 10
+  page_load: 30
+  api_request: 30
+  
+# Feature Flags
+features:
+  api_testing: true
+  visual_testing: false
+  accessibility_testing: false
+  performance_testing: false
